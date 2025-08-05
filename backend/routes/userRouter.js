@@ -1,8 +1,8 @@
 import express from 'express'
-import { createCheckoutSession, EditProfile, forgotPassword, Login, Logout, Register, SendOtp, studentCourses, UserInfo } from '../controllers/userController.js'
+import { createCheckoutSession, EditProfile, forgotPassword, Login, Logout, Register, SendOtp, studentCourses, UserInfo, VerifyOtp } from '../controllers/userController.js'
 import { authUser } from '../middleware/userAuth.js'
 import uploadImg from '../middleware/multer.js'
-import { verifyOtp } from '../../../MERN-Auth/Backend/controllers/authCont.js'
+
 const userRouter=express.Router()
 userRouter.post('/login',Login)
 userRouter.post('/register',Register)
@@ -13,7 +13,7 @@ userRouter.get('/userinfo',authUser,UserInfo)
 userRouter.patch('/editprofile',uploadImg.single('image'),authUser,EditProfile)
 userRouter.post('/create-checkout-session', createCheckoutSession)
 userRouter.get('/studentcourse',authUser,studentCourses)
-userRouter.post('/sendotp',authUser,SendOtp)
-userRouter.post('verifyotp',authUser,verifyOtp)
+userRouter.post('/sendotp',SendOtp)
+userRouter.post('/verifyotp',VerifyOtp)
 userRouter.post('/forgotpassword',forgotPassword)
 export default userRouter

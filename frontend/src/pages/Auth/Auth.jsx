@@ -11,7 +11,7 @@ const Auth = () => {
         
         {/* Brand Header */}
         <div className="flex items-center justify-center mb-6">
-          <GraduationCap className="w-8 h-8 text-blue-600 mr-2" />
+          <GraduationCap className="w-8 h-8 text-[#733AFF] mr-2" />
           <h1 className="text-3xl font-bold text-gray-800 tracking-tight">Learnify</h1>
         </div>
 
@@ -20,13 +20,13 @@ const Auth = () => {
           <TabsList className="w-[100%] ">
             <TabsTrigger
               value="signin"
-              className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-blue-600 text-gray-600 rounded-lg py-2 text-sm font-medium flex items-center justify-center gap-1 transition"
+              className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-[#733AFF] text-gray-600 rounded-lg py-2 text-sm font-medium flex items-center justify-center gap-1 transition"
             >
               <LogIn size={16} /> Sign In
             </TabsTrigger>
             <TabsTrigger
               value="signup"
-              className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-blue-600 text-gray-600 rounded-lg py-2 text-sm font-medium flex items-center justify-center gap-1 transition w-[100%]"
+              className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-[#733AFF] text-gray-600 rounded-lg py-2 text-sm font-medium flex items-center justify-center gap-1 transition w-[100%]"
             >
               <UserPlus size={16} /> Sign Up
             </TabsTrigger>

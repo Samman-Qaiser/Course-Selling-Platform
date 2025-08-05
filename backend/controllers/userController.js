@@ -233,47 +233,46 @@ export const SendOtp=async(req,res)=>{
     return res.status(400).json({success:false,message:error})
   }
 }
-export const VerifyOtp=async(req,res)=>{
-  try{
-    const {otp}=user.body
-  const userid=req.body.userid  
-  const user=await UserModel.findById(userid)
-  if(!user){
-    return res.json({success:false,message:"User does not exist"})
+export const VerifyOtp = async (req, res) => {
+  try {
+    const { otp, email } = req.body;
+    const user = await UserModel.findOne({ email });
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    console.log("Found user:", user);
+
+    if (user.verifyOtp === '' || user.verifyOtp !== otp) {
+      return res.json({ success: false, message: "Invalid OTP" });
+    }
+
+    if (user.verifyOtpExpireAt < Date.now()) {
+      return res.json({ success: false, message: "OTP expired" });
+    }
+
+    user.isAccountVerified = true;
+    user.verifyOtp = '';
+    user.verifyOtpExpireAt = 0;
+    await user.save();
+
+    return res.json({ success: true, message: "Email Verified" });
+  } catch (error) {
+ 
+    return res.status(400).json({
+      success: false,
+      message: error.message || "Server Error",
+ 
+    });
   }
-   if(user.verifyOtp===''||user.verifyOtp!==otp){
-      return res.json({success:false,message:"Invalid OTP"})
-   }
-   if(user.verifyOtpExpireAt < Date.now()){
-        return res.json({success:false,message:"OTP expired"})
-   }
-   user.isAccountVerified=true
-   user.verifyOtp=''
-   user.verifyOtpExpireAt=0
-   await user.save()
-  return res.json({success:true,message:"Email Verfied"})
-  }
-  catch(error){
-    return res.status(400).json({success:false,message:error})
-  }
-}
+};
+
 export const forgotPassword=async(req,res)=>{
   try{
-    const {otp,email,password}=req.body
-  const user=await UserModel.findOne({email})
-  if(!user){
-    return res.json({success:false,message:"User does not exist"})
-  }
-   if(user.verifyOtp===''||user.verifyOtp!==otp){
-      return res.json({success:false,message:"Invalid OTP"})
-   }
-   if(user.verifyOtpExpireAt < Date.now()){
-        return res.json({success:false,message:"OTP expired"})
-   }
+    const {password,email}=req.body
+    const user=await UserModel.findOne({email})    
    const newPass=await bcrypt.hash(password,10)
-   user.isAccountVerified=true
-   user.verifyOtp=''
-   user.verifyOtpExpireAt=0
+
    user.password=newPass
    await user.save()
    await transporter.sendMail({
